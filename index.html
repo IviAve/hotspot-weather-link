@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hotspot Weather</title>
+</head>
+
+<body>
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  const lat = params.get("lat");
+  const lon = params.get("lon");
+  const name = params.get("name") || "Shared location";
+
+  const appLink =
+    `hotspotweather://map?lat=${lat}&lon=${lon}&name=${encodeURIComponent(name)}&shared=true`;
+
+  
+  window.location.href = appLink;
+
+  
+  setTimeout(() => {
+
+    const install = confirm(
+      "Hotspot Weather is not installed.\n\nDo you want to install the app?"
+    );
+
+    if (install) {
+      window.location.href =
+        `https://play.google.com/store/apps/details?id=com.iviave.hotspotWeather`;
+    } else {
+      window.location.href =
+        `https://maps.google.com/?q=${lat},${lon}`;
+    }
+
+  }, 1500);
+</script>
+
+<p>Opening Hotspot Weather...</p>
+</body>
+</html>
